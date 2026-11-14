@@ -1,0 +1,13 @@
+{pkgs, ...}: {
+  virtualisation = {
+    podman = {
+      enable = true;
+      dockerCompat = true;
+      defaultNetwork.settings.dns_enabled = true;
+      extraPackages = [pkgs.nftables];
+    };
+    oci-containers = {
+      backend = "podman";
+    };
+  };
+}
