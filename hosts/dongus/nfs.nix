@@ -8,11 +8,12 @@
       group = "media";
     };
   };
-  services.nfs.server.enable = false;
+  services.nfs.server.enable = true;
   services.nfs.server.exports = ''
     /srv/media    10.0.0.0/24(rw,sync,no_subtree_check)
   '';
   systemd.tmpfiles.rules = [
     "d /srv/media 0775 media media -"
   ];
+  networking.firewall.allowedTCPPorts = [ 2049 ];
 }

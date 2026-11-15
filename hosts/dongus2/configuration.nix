@@ -13,7 +13,7 @@
     efiInstallAsRemovable = true;
   };
   fileSystems."/mnt/media" = {
-    device = "dongus:/srv/media";
+    device = "10.0.0.224:/srv/media";
     fsType = "nfs";
     options = ["nfsvers=4.2" "x-systemd.automount" "noauto" "x-systemd.idle-timeout=600" "_netdev" "nofail"];
   };

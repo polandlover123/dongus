@@ -31,6 +31,14 @@
           path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.dongus2;
         };
       };
+      aws = {
+        hostname = "18.117.229.124";
+        profiles.system = {
+          sshUser = "root";
+          user = "root";
+          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.aws;
+        };
+      };
     };
     checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     nixosConfigurations = {
@@ -48,6 +56,13 @@
         modules = [
           ./hosts/dongus2
           disko.nixosModules.disko
+        ];
+      };
+      aws = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = {inherit self inputs;};
+        modules = [
+          ./hosts/aws
         ];
       };
     };

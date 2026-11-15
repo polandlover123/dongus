@@ -1,7 +1,7 @@
 {
   services.caddy = {
     enable = true;
-    virtualHosts."tail2b5cd3.ts.net".extraConfig = ''
+    virtualHosts.":80".extraConfig = ''
       tls internal
       reverse_proxy 127.0.0.1:8096
     '';
@@ -50,6 +50,6 @@
     #   accelerationDevices = null;
     # };
   };
-  networking.firewall.allowedTCPPorts = [443];
+  networking.firewall.allowedTCPPorts = [ 443 ];
   # users.users.immich.extraGroups = ["video" "render"];
 }
