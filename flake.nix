@@ -6,14 +6,25 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
     nix-minecraft.url = "github:infinidoge/nix-minecraft";
     deploy-rs.url = "github:serokell/deploy-rs";
+    nix-topology = {
+      url = "github:oddlama/nix-topology";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = {
     self,
     disko,
     nixpkgs,
     deploy-rs,
+    nix-topology,
     ...
-  } @ inputs: {
+  } @ inputs: let
+    system = "x86_64-linux";
+    topology-pkgs = import nixpkgs {
+      inherit system;
+      overlays = [nix-topology.overlays.default];
+    };
+  in {
     deploy.nodes = {
       dongus1 = {
         hostname = "dongus";
@@ -32,7 +43,7 @@
         };
       };
       aws = {
-        hostname = "18.117.229.124";
+        hostname = "aws";
         profiles.system = {
           sshUser = "root";
           user = "root";
@@ -43,29 +54,40 @@
     checks = builtins.mapAttrs (system: deployLib: deployLib.deployChecks self.deploy) deploy-rs.lib;
     nixosConfigurations = {
       dongus = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         specialArgs = {inherit self inputs;};
         modules = [
           ./hosts/dongus
           disko.nixosModules.disko
+          nix-topology.nixosModules.default
         ];
       };
       dongus2 = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         specialArgs = {inherit self inputs;};
         modules = [
           ./hosts/dongus2
           disko.nixosModules.disko
+          nix-topology.nixosModules.default
         ];
       };
       aws = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        inherit system;
         specialArgs = {inherit self inputs;};
         modules = [
           ./hosts/aws
+          nix-topology.nixosModules.default
         ];
       };
     };
-    formatter.x86_64-linux = nixpkgs.legacyPackages.x86_64-linux.alejandra;
+    topology.${system} = import nix-topology {
+      pkgs = topology-pkgs;
+      modules = [
+        ./topology.nix
+        {nixosConfigurations = self.nixosConfigurations;}
+      ];
+    };
+
+    formatter.${system} = nixpkgs.legacyPackages.${system}.alejandra;
   };
 }

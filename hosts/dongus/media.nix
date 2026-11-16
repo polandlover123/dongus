@@ -1,11 +1,4 @@
 {
-  services.caddy = {
-    enable = true;
-    virtualHosts.":80".extraConfig = ''
-      tls internal
-      reverse_proxy 127.0.0.1:8096
-    '';
-  };
   systemd.tmpfiles.rules = [
     "d /var/lib/jellyfin        0750 1500 1500 -"
     "d /var/lib/jellyfin/config 0750 1500 1500 -"
@@ -14,7 +7,7 @@
   virtualisation.oci-containers = {
     containers.jellyfin = {
       image = "docker.io/jellyfin/jellyfin:latest";
-      ports = ["127.0.0.1:8096:8096"];
+      ports = ["100.112.160.29:8096:8096"];
       volumes = [
         "/srv/media:/media:ro"
         "/var/lib/jellyfin/cache:/cache"
@@ -50,6 +43,6 @@
     #   accelerationDevices = null;
     # };
   };
-  networking.firewall.allowedTCPPorts = [ 443 ];
+  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [8096];
   # users.users.immich.extraGroups = ["video" "render"];
 }

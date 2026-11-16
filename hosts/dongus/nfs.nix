@@ -15,5 +15,5 @@
   systemd.tmpfiles.rules = [
     "d /srv/media 0775 media media -"
   ];
-  networking.firewall.allowedTCPPorts = [ 2049 ];
+  networking.firewall.allowedTCPPorts = [2049];
 }
