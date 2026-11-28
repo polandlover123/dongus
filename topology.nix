@@ -13,7 +13,6 @@ in {
   nodes.internet = mkInternet {
     connections = [
       (mkConnection "aws" "ens5")
-
     ];
   };
   nodes.dongus = {
@@ -33,11 +32,6 @@ in {
   nodes.dongus2 = {
     name = "dongus2";
     hardware.info = "Second server, mounts /srv/media over NFS";
-    services.nfs-server = {
-      name = "NFS";
-      info = "exports /srv/media";
-      icon = "devices.drive-harddisk";
-    };
     interfaces.tailscale0.network = "tailnet";
   };
 

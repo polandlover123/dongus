@@ -7,7 +7,7 @@
   virtualisation.oci-containers = {
     containers.jellyfin = {
       image = "docker.io/jellyfin/jellyfin:latest";
-      ports = ["100.112.160.29:8096:8096"];
+      ports = ["0.0.0.0:8096:8096"];
       volumes = [
         "/srv/media:/media:ro"
         "/var/lib/jellyfin/cache:/cache"

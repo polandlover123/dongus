@@ -6,6 +6,7 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
     nix-minecraft.url = "github:infinidoge/nix-minecraft";
     deploy-rs.url = "github:serokell/deploy-rs";
+    agenix.url = "github:ryantm/agenix";
     nix-topology = {
       url = "github:oddlama/nix-topology";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -34,14 +35,14 @@
           path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.dongus;
         };
       };
-      dongus2 = {
-        hostname = "dongus2";
-        profiles.system = {
-          sshUser = "root";
-          user = "root";
-          path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.dongus2;
-        };
-      };
+      # dongus2 = {
+      #   hostname = "dongus2";
+      #   profiles.system = {
+      #     sshUser = "root";
+      #     user = "root";
+      #     path = deploy-rs.lib.x86_64-linux.activate.nixos self.nixosConfigurations.dongus2;
+      #   };
+      # };
       aws = {
         hostname = "aws";
         profiles.system = {
